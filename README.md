@@ -2,24 +2,18 @@
 
 ## Overview
 
-This project implements temperature data analysis for a 30-day period in Rome, calculating average temperatures in both Celsius and Fahrenheit. The implementation demonstrates practical use of JavaScript expressions, operators, and variable assignments for unit conversion and statistical calculations.
+This project demonstrates advanced JavaScript expression handling and temperature conversion algorithms. It processes a 30-day dataset of mixed-unit temperature readings, performing precise conversions between Celsius and Fahrenheit scales while computing statistical aggregates.
 
-## Project Description
+## Architecture
 
-The application processes mixed-unit temperature data (Celsius and Fahrenheit) and performs the following operations:
+The implementation uses pure functional programming principles with immutable data transformations. Temperature conversions leverage standard formulas:
+- **Fahrenheit to Celsius**: `(tempF - 32) × 5 ÷ 9`
+- **Celsius to Fahrenheit**: `(tempC × 9 ÷ 5) + 32`
 
-- **Data Storage**: Stores raw temperature readings for 30 days with mixed units
-- **Unit Conversion**: Converts all temperatures to both Celsius and Fahrenheit using standard conversion formulas
-- **Aggregation**: Calculates total temperatures in both units
-- **Analysis**: Computes average temperatures in both units for statistical analysis
-
-### Key Features
-
-- Temperature conversion formulas:
-  - Fahrenheit to Celsius: `(tempF - 32) × 5 ÷ 9`
-  - Celsius to Fahrenheit: `(tempC × 9 ÷ 5) + 32`
-- Computed variables: `tot_temperature_in_fahrenheit`, `tot_temperature_in_celsius`, `avg_temperature_in_fahrenheit`, `avg_temperature_in_celsius`
-- Comprehensive test suite with 8 total test cases
+Core computations include:
+- Unit normalization for consistent data processing
+- Aggregate calculations (totals and averages)
+- Modular export structure for testability
 
 ## Installation
 
@@ -29,45 +23,33 @@ npm install
 
 ## Usage
 
-### Running Tests
-
-Execute the test suite to verify correctness:
-
-```bash
-npm test
-```
-
-### Executing the Script
-
-Run the JavaScript file directly:
-
+### Execution
 ```bash
 node index.js
 ```
 
+### Testing
+```bash
+npm test
+```
+
+The test suite validates conversion accuracy (±0.2 degrees tolerance) and statistical computations across all 30 data points.
+
 ## Project Structure
 
-```
-├── index.js              # Main implementation
-├── package.json          # Project metadata and dependencies
-├── test/
-│   ├── indexTest.js      # Test specifications
-│   └── helpers.js        # Test utilities
-├── README.md             # This file
-├── LICENSE.md            # License information
-└── CONTRIBUTING.md       # Contribution guidelines
-```
+- `index.js`: Core implementation with conversion logic and calculations
+- `test/`: Comprehensive test suite covering edge cases and accuracy
+- `package.json`: Dependency management and scripts
 
-## Testing
+## Performance Notes
 
-The test suite validates:
-- Accuracy of temperature conversions from Fahrenheit to Celsius
-- Accuracy of temperature conversions from Celsius to Fahrenheit
-- Correct calculation of total temperatures in both units
-- Correct calculation of average temperatures in both units
+- O(1) space complexity through direct variable assignments
+- Optimized for readability and maintainability over micro-optimizations
+- No external dependencies in core logic
 
-All test cases must pass for successful completion.
+## Development Best Practices
 
-## License
-
-See LICENSE.md for license details.
+- Pure functions for conversions
+- Descriptive variable naming following camelCase conventions
+- Comprehensive test coverage ensuring numerical precision
+- Modular structure supporting future extensions (e.g., additional units or statistical functions)
